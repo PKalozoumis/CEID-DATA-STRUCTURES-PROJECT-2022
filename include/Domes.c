@@ -55,7 +55,7 @@ int *fileLinesSize(char *filename) //function that returns the numbers of lines 
 
     if ((file = fopen(filename, "r")) == NULL)
     {
-        printf("%s", "ERROR: COULD NOT READ FILE"); //red tape :)
+        printf("%s", "ERROR: COULD NOT READ FILE\n"); //red tape :)
         exit(-1);
     }
 
@@ -165,14 +165,14 @@ Data* readCsv(char* filename, int maxsize, int linesize)
 
     if ((newFile = fopen(filename, "r")) == NULL)
     {
-        printf("%s", "ERROR: COULD NOT READ FILE");
+        printf("%s", "ERROR: COULD NOT READ FILE\n");
         exit(-1);
     }
 
     array = (Data*)malloc(maxsize*sizeof(Data));
     if (array == NULL)
     {
-        printf("%s", "ERROR: COULD NOT ALLOCATE THE REQUESTED MEMORY");
+        printf("%s", "ERROR: COULD NOT ALLOCATE THE REQUESTED MEMORY\n");
         exit(-1);
     }
 
@@ -232,13 +232,13 @@ void exportToCsv(const Data* data, char* filename, int maxsize)
 
     if ((newFile = fopen(filename, "w")) == NULL)
     {
-        printf("%s", "ERROR: COULD NOT CREATE FILE");
+        printf("%s", "ERROR: COULD NOT CREATE FILE\n");
         exit(-1);
     }
 
     if (fprintf(newFile,"Date\t\tT_degC\tPO4uM\tSiO3uM\tNO2uM\tNO3uM\tSalnty\tO2ml_L\n") < 0)
     {
-        printf("%s", "ERROR: COULD NOT PRINT TO FILE");
+        printf("%s", "ERROR: COULD NOT PRINT TO FILE\n");
         exit(-1);
     }
 
@@ -256,7 +256,7 @@ void exportToCsv(const Data* data, char* filename, int maxsize)
                     data[i].values[5],
                     data[i].values[6]) < 0)
         {
-            printf("%s", "ERROR: COULD NOT PRINT TO FILE");
+            printf("%s", "ERROR: COULD NOT PRINT TO FILE\n");
             exit(-1);
         }
     }

@@ -1,5 +1,4 @@
-#include<stdio.h>
-#include"Domes.c"
+#include "Domes.c"
 
 void swap(Data *a,Data *b);
 void heapify(Data arr[],int size,int tmpFather);

@@ -1,13 +1,13 @@
-#include<stdio.h>
-#include<time.h>
-#include"HeapSortFinal.c"
+#include <stdio.h>
+#include <time.h>
+#include "heapsort.c"
 
 Data* countingSort(Data arr[],int size);
 int* findRange(Data arr[],int size);
 
 int main()
 {
-    char* fname = "ocean.csv";
+    char* fname = "../../ocean.csv";
 
     int* c = fileLinesSize(fname);
 

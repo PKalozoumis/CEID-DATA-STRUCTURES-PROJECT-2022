@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 
 #include "Domes.c"
@@ -20,8 +19,8 @@ int interSearch(const Data* data, int* left, int* right, const Date* date, const
 int main(void)
 {
     Data* array;
-    int* c = fileLinesSize("ocean.csv");
-    array = readCsv("ocean.csv", c[0], c[1]);
+    int* c = fileLinesSize("../../ocean.csv");
+    array = readCsv("../../ocean.csv", c[0], c[1]);
 
     sortDates(array, c[0]);
     exportToCsv(array, "sortedDates.csv", c[0]);

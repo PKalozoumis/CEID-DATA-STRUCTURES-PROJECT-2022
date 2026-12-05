@@ -1,88 +1,151 @@
-# CEID-DATA-STRUCTURES-PROJECT-2022
+# 🌐 CEID-DATA-STRUCTURES-PROJECT-2022
 
-This project was made for the second year undergraduate course "Data Structures" of the Computer Engineering & Informatics Department (CEID) of the University of Patras.
+This project was made for the **4th semester** undergraduate course **"Data Structures"** of the **Computer Engineering & Informatics Department (CEID), University of Patras**.
 
-There is code for basic algorithms, such as:
-* Insertion Sort
-* Quick Sort
-* Heap Sort
-* Counting Sort
-* Binary Search
-* Interpolation Search
-* Binary Interpolation Search
+The goal of this project is to implement basic sorting algorithms and data structures with the purpose of understanding and indexing a CSV file containing information about water samples collected between 2000 and 2019 by [California Cooperative Oceanic Fisheries Investigations](https://calcofi.org/).
 
-As well as basic data structures:
-* AVL tree
-* Hash table with chains
 
-All of the above are used to manage a .csv file containing information about water samples collected between 2000 and 2019 by California Cooperative Oceanic Fisheries Investigations (https://calcofi.org/)
+# Features
 
-## Code Structure
+- 📈 Basic **sorting algorithms** have been implemented, and can be used to sort the dataset by various fields:
 
-* Part_1: Sorting and Searching Algorithms
-    * Part_1_1: Sorting data by temperature using Insertion Sort and Quicksort
+  - Insertion Sort
+  - Quick Sort
+  - Heap Sort
+  - Counting Sort
 
-    * Part_1_2: Sorting data by phosphate values using Heap Sort and Counting Sort
+- 🔎 **Search algorithms** are used to search temperature and phosphate values for a user-defined date:
 
-    * Part_1_3: Assuming data is sorted by date, use Binary Search and Interpolation Search to find temperature and phosphate values on a user-inputted date
+  - Binary Search
+  - Interpolation Search
+  - Binary Interpolation Search
 
-    * Part_1_4: Same as 1_3, but with Binary Interpolation Search
+- 🌴 An **AVL tree** implementation for performing efficient queries on the dataset
 
-* Part_2: AVL Trees (on date or temperature) and Hashing (on date)
+  - The tree can be built on either dates or temperatures, depending on how we want to index our data. The non-indexing field becomes data
 
-## Execution
+  - Because our tree is leaf-oriented, all data is stored on the leaf nodes, and the internal nodes exist purely for routing
 
-* Part_1_1: From inside Part_1/Part_1_1, run the following:
-    ```bash
-    gcc main_1_1_insertion.c
-    
-    ./a.out
-    ```
+  - On date-indexed trees, we can search for, delete or modify any data node. The AVL tree automatically rebalances itself when needed, ensuring that its height remains bounded
 
-* Part_1_2: From inside Part_1/Part_1_2, run the following:
-    ```bash
-    gcc main_1_2_counting.c
+  - On temperature-indexed trees, we can query for the dates with the lowest and highest temperatures
 
-    ./a.out
-    ```
+  - A node may host more than one data points (e.g. multiple temperatures for the same day), and this is reflected both in the searches and modifications
 
-* Part_1_3: From inside Part_1/Part_1_3, run the following:
-    ```bash
-    gcc main_1_3.c
+  - We can also print the entire tree in-order
 
-    ./a.out
-    ```
 
-* Part_1_4: From inside Part_1/Part_1_4, run the following:
-    ```bash
-    gcc main_1_4.c
+- 📑 A date-based **hash table with chains** can also be used to efficiently search for data in a similar way to the AVL tree.
 
-    ./a.out
-    ```
+  - We can search, modify and delete data in any position
 
-* Part_2: From inside Part_2, run the following:
-    ```bash
-    gcc main_2.c
 
-    ./a.out
-    ```
+# Sceeenshots
 
-## Collaborators
-[
-    <table style="display:inline-block; width: 200px">
-        <tr>
-            <td>
-                <a href = "https://github.com/Nikolis2002">
-                    <img src="https://github.com/Nikolis2002.png" width=40px;/>
-                    <br/>Nikolis2002
-                </a>
-            </td>
-            <td>
-                <a href = "https://github.com/BionicReaper">
-                    <img src="https://github.com/BionicReaper.png" width=40px;/>
-                    <br/>BionicReaper
-                </a>
-            </td>
-        </tr>
-    </table>
-]()
+<b>Comparing search algorithms</b> – <i>For roughly uniform sections of the data, interpolation search can be more effective</i><br>
+<p align="center">
+  <img src="README_ASSETS/search.png" width="90%" />
+</p>
+
+<b>AVL creation</b> – <i>Choose between date or temperature index</i><br>
+<p align="center">
+  <img src="README_ASSETS/avl-create.png" width="50%" />
+</p>
+
+<b>Temperature-based AVL</b> – <i>Find minimum and maximum temperatures</i><br>
+<p align="center">
+  <img src="README_ASSETS/avl-minmax.png" width="50%" />
+</p>
+
+<b>Date-based AVL</b> – <i>Search temperatures for a specific date</i><br>
+<p align="center">
+  <img src="README_ASSETS/avl-search.png" width="50%" />
+</p>
+
+<b>Date-based AVL</b> – <i>Insert or update any data point</i><br>
+<p align="center">
+  <img src="README_ASSETS/avl-modify.png" width="60%" />
+</p>
+
+<b>Hashing</b> – <i>Efficient search of any point</i><br>
+<p align="center">
+  <img src="README_ASSETS/hash.png" width="40%" />
+</p>
+
+## Repository Structure
+
+* **sorting**: Sorting algorithms
+    * **insertion-quick**: Sorting data by temperature using Insertion Sort and Quicksort and comparing times. Results are stored in CSV files
+
+    * **heap-counting**: Sorting data by phosphate values using Heap Sort and Counting Sort and comparing times. Results are stored in CSV files
+
+* **search**: Search algorithms
+
+    * **binary-search**: Assuming data is sorted by date, use Binary Search and Interpolation Search to find temperature and phosphate values on a user-inputted date
+
+    * **bis**: Same as above, but with Binary Interpolation Search, a variant of the base Interpolation Search.
+
+* **avl-hashing**: AVL Trees (on date or temperature) and Hashing (on date)
+
+# Compilation
+First, clone this repository and enter the directory:
+```bash
+git clone git@github.com:PKalozoumis/CEID-DATA-STRUCTURES-PROJECT-2022.git
+
+cd CEID-DATA-STRUCTURES-PROJECT-2022
+```
+
+Install `build-essential`, as it includes GCC and Make which we need to compile C code:
+```shell
+sudo apt update
+sudo apt install build-essential
+```
+
+Verify your installation like so:
+```shell
+gcc --version
+make --version
+```
+
+To compile, simply go into any of the subdirectories and run the make command:
+
+```shell
+make
+```
+
+Then, run the executable like so:
+
+```shell
+./out
+```
+
+# Team Members
+
+This was a team project, and I'm grateful for our great collaboration:
+
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://github.com/PKalozoumis">
+        <img src="https://github.com/PKalozoumis.png" width="80" alt="PKalozoumis"/>
+        <br/>
+        <b>PKalozoumis</b>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Nikolis2002">
+        <img src="https://github.com/Nikolis2002.png" width="80" alt="Nikolis2002"/>
+        <br/>
+        <b>Nikolis2002</b>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/BionicReaper">
+        <img src="https://github.com/BionicReaper.png" width="80" alt="BionicReaper"/>
+        <br/>
+        <b>BionicReaper</b>
+      </a>
+    </td>
+  </tr>
+</table>

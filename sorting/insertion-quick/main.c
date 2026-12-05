@@ -7,7 +7,7 @@ void insertionSort(Data arr[],int size);
 
 int main()
 {
-    char* fname = "ocean.csv";
+    char* fname = "../../ocean.csv";
 
     int* c = fileLinesSize(fname);
 

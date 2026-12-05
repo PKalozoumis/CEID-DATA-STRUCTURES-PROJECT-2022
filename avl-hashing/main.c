@@ -66,7 +66,7 @@ int main()
                         case 1: //AVL -> Date-based AVL
                         {
                             AVLnode *tree = NULL;
-                            readDateandTemp("ocean.csv", &tree, 0);
+                            readDateandTemp("../ocean.csv", &tree, 0);
                             printf("\nCreated AVL tree\n");
 
                             int dateAvlOption;
@@ -181,7 +181,7 @@ int main()
                         {
 
                             AVLnode *tree = NULL;
-                            readDateandTemp("ocean.csv", &tree, 1);
+                            readDateandTemp("../ocean.csv", &tree, 1);
                             printf("\nCreated AVL tree\n");
 
                             int tempAvlOption;
@@ -227,8 +227,8 @@ int main()
             case 2: //Hashing
             {
                 Data * array;
-                int * c = fileLinesSize("ocean.csv");
-                array = readCsv("ocean.csv", c[0], c[1]);
+                int * c = fileLinesSize("../ocean.csv");
+                array = readCsv("../ocean.csv", c[0], c[1]);
 
                 Bucket * hashtable = (Bucket *)malloc(sizeof(Bucket) * BUCKETS);
                 for(int i = 0; i < BUCKETS; i++){
@@ -367,7 +367,7 @@ void readDateandTemp(char *filename, AVLnode **tree, int treeType)
 
     if ((file = fopen(filename, "r")) == NULL)
     {
-        printf("%s", "ERROR: COULD NOT READ FILE"); // red tape :)
+        printf("%s", "ERROR: COULD NOT READ FILE\n"); // red tape :)
         exit(-1);
     }
 

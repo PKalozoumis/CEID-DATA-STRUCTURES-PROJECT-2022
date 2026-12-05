@@ -15,8 +15,8 @@ void heapSort(Data arr[],int size);
 
 int main(){
     Data* array;
-    int* c = fileLinesSize("ocean.csv");
-    array = readCsv("ocean.csv", c[0], c[1]);
+    int* c = fileLinesSize("../../ocean.csv");
+    array = readCsv("../../ocean.csv", c[0], c[1]);
 
     heapSort(array, c[0]);
     exportToCsv(array, "sortedDates.csv", c[0]);
